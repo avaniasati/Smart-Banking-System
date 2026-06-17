@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>💰 Smart Banking System 💰</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container{
+            background: white;
+            max-width: 1400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px lightgray;
+        }
+
+        h1{
+            text-align:center;
+            background:linear-gradient(
+                90deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            -webkit-background-clip:text;
+            color:transparent;
+
+            font-size:42px;
+        }
+        .banner{
+
+            background: linear-gradient(
+                135deg,
+                #2563eb,
+                #7c3aed
+            );
+
+            color: white;
+
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 15px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+
+        }
+
+        .banner h2{
+
+            margin: 0;
+
+            font-size: 32px;
+
+        }
+
+        .banner p{
+
+            margin-top: 10px;
+
+            font-size: 18px;
+
+        }
+
+        .banner{
+
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown{
+
+            from{
+
+                opacity:0;
+
+                transform:translateY(-30px);
+
+            }
+
+            to{
+
+                opacity:1;
+
+                transform:translateY(0);
+
+            }
+        }
+        input{
+            padding: 10px;
+            margin: 5px;
+            width: 220px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button{
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: #1d4ed8;
+        }
+
+        #result{
+            margin-top: 20px;
+        }
+
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        table th{
+            background-color: #2563eb;
+            color: white;
+            padding: 12px;
+        }
+
+        table td{
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        table tr:nth-child(even){
+            background-color: #f9fafb;
+        }
+
+        .success{
+            color: green;
+            font-weight: bold;
+        }
+
+        .error{
+            color: red;
+            font-weight: bold;
+        }
+
+        .transaction{
+            background: #f3f4f6;
+            padding: 10px;
+            margin: 8px 0;
+            border-left: 5px solid #2563eb;
+            border-radius: 5px;
+        }
+
+        button{
+            transition: 0.3s;
+        }
+
+        input:focus{
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0px 0px 5px #2563eb;
+        }
+
+        .container{
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(15px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .card{
+            background:white;
+            border-left:5px solid #2563eb;
+            padding:15px;
+            margin:10px 0;
+            border-radius:8px;
+            box-shadow:0px 0px 10px #ddd;
+        }
+
+        .dashboard{
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .card{
+            flex:1;
+            min-width:250px;
+            background:white;
+            border-radius:15px;
+            padding:20px;
+            text-align:center;
+            box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card h3{
+            color:#2563eb;
+        }
+
+        .card p{
+            font-size:28px;
+            font-weight:bold;
+        }
+        .dark-mode{
+            background:#111827;
+            color:white;
+        }
+
+        .dark-mode .container{
+            background:#1f2937;
+        }
+
+        .dark-mode input{
+            background:#374151;
+            color:white;
+        }
+
+        .dark-mode table{
+            color:white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="banner">
+
+            <h2>🏦 Welcome to Smart Banking System</h2>
+
+            <p>
+                Secure • Fast • Reliable Banking
+            </p>
+
+        </div>
+
+        
+
+        <h3 id="clock"></h3>
+
+        <input type="text" id="nameInput" placeholder="Enter Name">
+
+        <input type="number" id="amountInput" placeholder="Enter Amount">
+
+        <input
+            type="number"
+            id="accountNumberInput"
+            placeholder="Enter Account Number">
+
+        <input
+            type="number"
+            id="receiverAccountInput"
+            placeholder="Receiver Account Number">
+
+        <br><br>
+
+        <button onclick="searchAccount()">
+            Search Account
+        </button>
+
+        <button onclick="createAccount()">
+            Create Account
+        </button>
+
+        <button onclick="searchAccount()">
+            Check Balance
+        </button>
+
+        <button onclick="searchByName()">
+            Search By Name
+        </button>
+
+        <button onclick="deleteAccount()">
+            Delete Account
+        </button>
+
+        <button onclick="depositMoney()">
+            Deposit
+        </button>
+
+        <button onclick="withdrawMoney()">
+            Withdraw
+        </button>
+
+        <button onclick="transferMoney()">
+            Transfer Money
+        </button>
+
+        <button onclick="showTransactions()">
+            Show Transactions
+        </button>
+
+        <button onclick="updateName()">
+            Update Name
+        </button>
+
+        <button onclick="showStatement()">
+            Account Statement
+        </button>
+        
+        <button onclick="showDashboard()">
+            Dashboard
+        </button>
+
+        <button onclick="showAllAccounts()">
+            Show All Accounts
+        </button>
+
+        <button onclick="clearFields()">
+            Clear Fields
+        </button>
+
+        <button onclick="toggleDarkMode()">
+            Dark Mode
+        </button>
+
+        <hr>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+    
+    function clearFields()
+    {
+        document.getElementById("nameInput").value = "";
+        document.getElementById("amountInput").value = "";
+        document.getElementById("accountNumberInput").value = "";
+        document.getElementById("receiverAccountInput").value = "";
+
+        document.getElementById("result").innerHTML = "";
+    }
+    
+    function toggleDarkMode()
+    {
+        document.body.classList.toggle(
+            "dark-mode"
+        );
+    }
+
+    async function createAccount()
+    {
+        const name =
+            document.getElementById("nameInput").value;
+
+        if(name == "")
+        {
+            alert("Please Enter Name");
+            return;
+        }
+
+        const response = await fetch(
+            "http://127.0.0.1:5000/createAccount",
+            {
+                method:"POST",
+
+                headers:
+                {
+                    "Content-Type":"application/json"
+                },
+
+                body: JSON.stringify({
+                    name:name
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(data.message === "Name is required")
+        {
+            document.getElementById("result").innerHTML =
+            `<p class="error">${data.message}</p>`;
+            return;
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <h3>${data.message}</h3>
+
+            <p>Name: ${data.account.name}</p>
+
+            <p>Account Number:
+                ${data.account.accountNumber}
+            </p>
+
+            <p>Balance:
+                ₹${data.account.balance}
+            </p>
+        `;
+    }
+
+    async function updateName()
+    {
+        const accountNumber =
+            document.getElementById(
+                "accountNumberInput"
+            ).value;
+
+        const name =
+            document.getElementById(
+                "nameInput"
+            ).value;
+
+        if(accountNumber == "" || name == "")
+        {
+            alert("Enter Account Number and Name");
+            return;
+        }
+
+        const response = await fetch(
+
+            `http://127.0.0.1:5000/updateName/${accountNumber}`,
+
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    name: name
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        let messageClass = "success";
+
+        if(data.message.includes("Not Found"))
+        {
+            messageClass = "error";
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <p class="${messageClass}">
+                ${data.message}
+            </p>
+        `;
+    }
+    async function getAccount()
+    {
+        const response = await fetch(
+            "http://127.0.0.1:5000/account"
+        );
+
+        const data = await response.json();
+
+        document.getElementById("result").innerHTML =
+        `
+            <div class="card">
+                <h2>${data.name}</h2>
+
+                <p>
+                    Account No:
+                    ${data.accountNumber}
+                </p>
+
+                <p>
+                    Balance:
+                    ₹${data.balance}
+                </p>
+
+                <p>
+                    Created:
+                    ${data.createdAt}
+                </p>
+            </div>
+
+            <p>Name: ${data.name}</p>
+
+            <p>Account Number: ${data.accountNumber}</p>
+
+            <p>Balance: ₹${data.balance}</p>
+        `;
+    }
+
+    async function transferMoney()
+    {
+        const sender =
+            document.getElementById(
+                "accountNumberInput"
+            ).value;
+
+        const receiver =
+            document.getElementById(
+                "receiverAccountInput"
+            ).value;
+
+        const amount =
+            document.getElementById(
+                "amountInput"
+            ).value;
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/transfer/${sender}/${receiver}/${amount}`
+        );
+
+        const data = await response.json();
+
+        let messageClass = "success";
+
+        if(
+            data.message.includes("Not Found") ||
+            data.message.includes("Invalid") ||
+            data.message.includes("Insufficient") ||
+            data.message.includes("Cannot")
+        )
+        {
+            messageClass = "error";
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <p class="${messageClass}">
+                ${data.message}
+            </p>
+        `;
+
+        showAllAccounts();
+    }
+
+    async function deleteAccount()
+    {
+        const accountNumber =
+            document.getElementById(
+                "accountNumberInput"
+            ).value;
+
+        if(accountNumber == "")
+        {
+            alert("Enter Account Number");
+            return;
+        }
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/deleteAccount/${accountNumber}`
+        );
+
+        const data = await response.json();
+
+        let messageClass = "success";
+
+        if(
+            data.message.includes("Not Found") ||
+            data.message.includes("Invalid") ||
+            data.message.includes("Insufficient") ||
+            data.message.includes("Cannot")
+        )
+        {
+            messageClass = "error";
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <p class="${messageClass}">
+                ${data.message}
+            </p>
+        `;
+        showAllAccounts();
+    }
+
+    async function searchByName()
+    {
+        const name =
+            document.getElementById(
+                "nameInput"
+            ).value;
+
+        if(name == "")
+        {
+            alert("Enter Name");
+            return;
+        }
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/searchByName/${name}`
+        );
+
+        const data = await response.json();
+
+        let output =
+        `
+            <h3>Search Results</h3>
+
+            <table>
+                <tr>
+                    <th>Account Number</th>
+                    <th>Name</th>
+                    <th>Balance</th>
+                </tr>
+        `;
+        if(data.length === 0){
+            document.getElementById("result").innerHTML =
+            "<p class='error'>No Accounts Found</p>";
+
+            return;
+        }
+
+        for(let account of data)
+        {
+            
+            output +=
+            `
+                <tr>
+                    <td>${account.accountNumber}</td>
+                    <td>${account.name}</td>
+                    <td>₹${account.balance}</td>
+                </tr>
+            `;
+        }
+
+        output += "</table>";
+
+        document.getElementById("result").innerHTML =
+            output;
+    }
+
+    async function depositMoney()
+    {   
+        const accountNumber =
+            document.getElementById(
+            "accountNumberInput"
+            ).value;
+
+        const amount =
+            document.getElementById("amountInput").value;
+
+        if(amount == "")
+        {
+            alert("Please Enter Amount");
+            return;
+        }
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/deposit/${accountNumber}/${amount}`
+        );
+
+        const data = await response.json();
+
+        let messageClass = "success";
+
+        if(
+            data.message.includes("Not Found") ||
+            data.message.includes("Invalid") ||
+            data.message.includes("Insufficient") ||
+            data.message.includes("Cannot")
+        )
+        {
+            messageClass = "error";
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <p class="${messageClass}">
+                ${data.message}
+            </p>
+        `;
+        setTimeout(() =>
+        {
+            searchAccount();
+        }, 1000);
+    }
+
+    async function searchAccount()
+    {
+        const accountNumber =
+            document.getElementById(
+                "accountNumberInput"
+            ).value;
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/account/${accountNumber}`
+        );
+
+        const data = await response.json();
+
+        if(data.message)
+        {
+            document.getElementById("result").innerHTML =
+            `
+                <p class="error">${data.message}</p>
+            `;
+            return;
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <div class="card">
+                <h2>${data.name}</h2>
+
+                <p>
+                    Account No:
+                    ${data.accountNumber}
+                </p>
+
+                <p>
+                    Balance:
+                    ₹${data.balance}
+                </p>
+
+                <p>
+                    Created:
+                    ${data.createdAt}
+                </p>
+            </div>
+
+            <p>Name: ${data.name}</p>
+
+            <p>Account Number: ${data.accountNumber}</p>
+
+            <p>Balance: ₹${data.balance}</p>
+
+            <p>Created On: ${data.createdAt}</p>
+
+        `;
+    }
+
+    async function withdrawMoney()
+    {
+        const accountNumber =
+            document.getElementById(
+            "accountNumberInput"
+            ).value;
+
+        const amount =
+            document.getElementById("amountInput").value;
+
+        if(amount == "")
+        {
+            alert("Please Enter Amount");
+            return;
+        }
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/withdraw/${accountNumber}/${amount}`
+        );
+
+        const data = await response.json();
+
+        let messageClass = "success";
+
+        if(
+            data.message.includes("Not Found") ||
+            data.message.includes("Invalid") ||
+            data.message.includes("Insufficient") ||
+            data.message.includes("Cannot")
+        )
+        {
+            messageClass = "error";
+        }
+
+        document.getElementById("result").innerHTML =
+        `
+            <p class="${messageClass}">
+                ${data.message}
+            </p>
+        `;
+
+        setTimeout(() =>
+        {
+            searchAccount();
+        }, 1000);
+    }
+
+    async function showTransactions()
+    {
+        const response = await fetch(
+            "http://127.0.0.1:5000/transactions"
+        );
+
+        const data = await response.json();
+
+        let output = "<h3>Transaction History</h3>";
+
+        if(data.transactions.length === 0)
+        {
+            output += "<p>No Transactions Found</p>";
+        }
+
+        for(let transaction of data.transactions)
+        {
+            output += `
+                <div class="transaction">
+                    ${transaction}
+                </div>
+            `;
+        }
+
+        document.getElementById("result").innerHTML = output;
+    }
+
+    async function showStatement()
+    {
+        const accountNumber =
+            document.getElementById(
+                "accountNumberInput"
+            ).value;
+
+        if(accountNumber == "")
+        {
+            alert("Enter Account Number");
+            return;
+        }
+
+        const response = await fetch(
+            `http://127.0.0.1:5000/statement/${accountNumber}`
+        );
+
+        const data = await response.json();
+
+        let output =
+            `<h3>Statement For Account ${accountNumber}</h3>`;
+
+        if(data.statement.length === 0)
+        {
+            output += "<p>No Transactions Found</p>";
+        }
+
+        for(let transaction of data.statement)
+        {
+            output +=
+            `
+                <div class="transaction">
+                    ${transaction}
+                </div>
+            `;
+        }
+
+        document.getElementById("result").innerHTML =
+            output;
+    }
+    async function showAllAccounts()
+    {
+        const response = await fetch(
+            "http://127.0.0.1:5000/dbaccounts"
+        );
+
+        const data = await response.json();
+
+        let output = `
+            <h3>All Accounts</h3>
+
+            <table>
+                <tr>
+                    <th>Account Number</th>
+                    <th>Name</th>
+                    <th>Balance</th>
+                </tr>
+        `;
+
+        for(let account of data)
+        {
+            output += `
+                <tr>
+                    <td>${account.accountNumber}</td>
+                    <td>${account.name}</td>
+                    <td>₹${account.balance}</td>
+                </tr>
+            `;
+        }
+
+        output += "</table>";
+
+        document.getElementById("result").innerHTML = output;
+    }
+
+    async function showDashboard()
+    {
+        const response = await fetch(
+            "http://127.0.0.1:5000/dashboard"
+        );
+
+        const data = await response.json();
+
+        document.getElementById("result").innerHTML =
+        `
+            <h2>Dashboard</h2>
+
+            <div class="dashboard">
+
+                <div class="card">
+                    <h3>Total Accounts</h3>
+                    <p>${data.totalAccounts}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Balance</h3>
+                    <p>₹${data.totalBalance}</p>
+                </div>
+
+            </div>
+        `;
+    }
+
+    setInterval(() =>
+    {
+        document.getElementById("clock").innerHTML =
+            new Date().toLocaleString();
+    }, 1000);
+
+    </script>
+
+</body>
+</html>
